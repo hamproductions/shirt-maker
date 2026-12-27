@@ -9,6 +9,8 @@ import { Link } from '../ui/styled/link';
 import { Text } from '../ui/styled/text';
 import { Center, Stack, Wrap } from 'styled-system/jsx';
 
+const ownStorageKeys = ['color-mode'];
+
 class ErrorBoundaryInner extends React.Component<
   WithTranslation & { children: React.ReactNode },
   { error?: Error; info?: ErrorInfo }
@@ -65,7 +67,7 @@ class ErrorBoundaryInner extends React.Component<
               <Button
                 variant="subtle"
                 onClick={() => {
-                  localStorage.clear();
+                  ownStorageKeys.forEach((key) => localStorage.removeItem(key));
                   window.location.reload();
                 }}
               >
