@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
+import { applyPreferredLanguage } from '../i18n';
 import ErrorBoundary from '~/components/utils/ErrorBoundary';
 import { ColorModeProvider } from '~/context/ColorModeContext';
 import { ToasterProvider } from '~/context/ToasterContext';
 
-import { applyPreferredLanguage } from '../i18n';
 import '../index.css';
 
 export function Wrapper({ children }: { children: React.ReactNode }) {
